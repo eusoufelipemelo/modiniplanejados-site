@@ -1,0 +1,459 @@
+@import "tailwindcss";
+
+/*
+ * Cores do site anterior da Modini (vêm do site.config.ts > theme, aplicadas no <html>).
+ * Azul-marinho #10223F, azul-noite #0B1726, dourado #D59D4A, creme #FDEFAA, névoa #F0F3F5, nogueira #7D654E.
+ */
+:root {
+  --brand: #10223f;
+  --brand-contrast: #ffffff;
+  --brand-soft: #f0f3f5;
+  --ink: #10223f;
+  --muted: #4a5870;
+  --surface: #ffffff;
+  --surface-alt: #f0f3f5;
+  --line: #dce2e8;
+  --radius: 14px;
+  --gold: #d59d4a;
+  --gold-deep: #b07c2e;
+  --gold-text: #7d654e;
+  --cream: #fdefaa;
+  --steel: #a3bac6;
+  --navy: #10223f;
+  --navy-deep: #0b1726;
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --gutter: clamp(20px, 5vw, 48px);
+  --wrap: 1180px;
+  --secao: clamp(84px, 11vw, 140px);
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-contrast: var(--brand-contrast);
+  --color-brand-soft: var(--brand-soft);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-line: var(--line);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-gold-text: var(--gold-text);
+  --color-cream: var(--cream);
+  --color-steel: var(--steel);
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --radius-brand: var(--radius);
+  --font-display: var(--font-brand), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-brand), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 76px;
+  }
+
+  body {
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-brand), ui-sans-serif, system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 700;
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+
+  .display {
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: var(--cream);
+    color: var(--navy);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      transition-delay: 0s !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    width: min(100% - 2 * var(--gutter), var(--wrap));
+    margin-inline: auto;
+  }
+
+  .link {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    transition: text-decoration-color 0.25s ease;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /*
+   * Botões em pílula, como no site anterior. No hover, o dourado sobe de baixo
+   * para cima dentro do botão (movimento que responde ao gesto).
+   */
+  .btn {
+    --btn-bg: var(--cream);
+    --btn-fg: var(--navy);
+    --btn-fill: var(--gold);
+    --btn-fill-fg: var(--navy);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0 1.9rem;
+    border-radius: 999px;
+    border: 0;
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    font-weight: 600;
+    font-size: 0.9rem;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      transform 0.35s var(--ease),
+      box-shadow 0.35s var(--ease),
+      color 0.35s var(--ease);
+  }
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--btn-fill);
+    transform: translateY(101%);
+    transition: transform 0.45s var(--ease);
+  }
+  .btn:hover {
+    color: var(--btn-fill-fg);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px -14px color-mix(in srgb, var(--btn-fill) 80%, transparent);
+  }
+  .btn:hover::before {
+    transform: translateY(0);
+  }
+  .btn-cream,
+  .btn-inverse {
+    --btn-bg: var(--cream);
+    --btn-fg: var(--navy);
+  }
+  .btn-navy,
+  .btn-primary {
+    --btn-bg: var(--navy);
+    --btn-fg: #ffffff;
+    --btn-fill: var(--navy-deep);
+    --btn-fill-fg: var(--cream);
+  }
+  .btn-secondary {
+    --btn-bg: transparent;
+    --btn-fg: var(--navy);
+    --btn-fill: var(--navy);
+    --btn-fill-fg: #ffffff;
+    box-shadow: inset 0 0 0 1.5px var(--navy);
+  }
+  .btn-outline-cream {
+    --btn-bg: transparent;
+    --btn-fg: var(--cream);
+    --btn-fill: var(--cream);
+    --btn-fill-fg: var(--navy);
+    box-shadow: inset 0 0 0 1.5px var(--cream);
+  }
+  .btn-lg {
+    min-height: 3.6rem;
+    padding: 0 2.5rem;
+    font-size: 0.95rem;
+  }
+  .btn-sm {
+    min-height: 2.6rem;
+    padding: 0 1.6rem;
+    font-size: 0.85rem;
+  }
+
+  /* Os três pontos que o site anterior usa sob os títulos */
+  .pontos {
+    display: inline-flex;
+    gap: 6px;
+    margin-top: 1.5rem;
+  }
+  .pontos i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: currentColor;
+    transition: transform 0.6s var(--ease);
+  }
+  .pontos i:nth-child(2) {
+    transition-delay: 0.1s;
+  }
+  .pontos i:nth-child(3) {
+    transition-delay: 0.2s;
+  }
+  .js [data-reveal]:not([data-revealed]) .pontos i {
+    transform: scale(0);
+  }
+
+  /* Corpo dos artigos (HTML do CMS) */
+  .prose-outbox {
+    font-size: 1.0625rem;
+    line-height: 1.85;
+    color: var(--ink);
+    overflow-wrap: break-word;
+  }
+  .prose-outbox > * + * {
+    margin-top: 1.25em;
+  }
+  .prose-outbox h2 {
+    font-size: 1.75rem;
+    line-height: 1.25;
+    font-weight: 700;
+    margin-top: 2.1em;
+    scroll-margin-top: 6rem;
+  }
+  .prose-outbox h3 {
+    font-size: 1.35rem;
+    line-height: 1.3;
+    font-weight: 700;
+    margin-top: 1.8em;
+    scroll-margin-top: 6rem;
+  }
+  .prose-outbox h4 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-top: 1.6em;
+  }
+  .prose-outbox h2 + *,
+  .prose-outbox h3 + *,
+  .prose-outbox h4 + * {
+    margin-top: 0.6em;
+  }
+  .prose-outbox a {
+    color: var(--navy);
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  .prose-outbox strong {
+    font-weight: 700;
+  }
+  .prose-outbox ul,
+  .prose-outbox ol {
+    padding-left: 1.4em;
+  }
+  .prose-outbox ul {
+    list-style: disc;
+  }
+  .prose-outbox ol {
+    list-style: decimal;
+  }
+  .prose-outbox li + li {
+    margin-top: 0.45em;
+  }
+  .prose-outbox li::marker {
+    color: var(--gold-deep);
+  }
+  .prose-outbox blockquote {
+    border-left: 3px solid var(--gold);
+    padding: 0.25em 0 0.25em 1.1em;
+    font-style: italic;
+    font-size: 1.2em;
+    line-height: 1.5;
+  }
+  .prose-outbox img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+  }
+  .prose-outbox figcaption {
+    margin-top: 0.6em;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .prose-outbox hr {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin: 2.5em 0;
+  }
+  .prose-outbox code {
+    font-size: 0.9em;
+    background: var(--surface-alt);
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+  }
+  .prose-outbox pre {
+    background: var(--navy);
+    color: #fff;
+    padding: 1em 1.2em;
+    border-radius: 12px;
+    overflow-x: auto;
+    font-size: 0.9rem;
+  }
+  .prose-outbox pre code {
+    background: none;
+    padding: 0;
+  }
+  .prose-outbox table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .prose-outbox th,
+  .prose-outbox td {
+    border-bottom: 1px solid var(--line);
+    padding: 0.6em 0.8em;
+    text-align: left;
+    vertical-align: top;
+  }
+  .prose-outbox th {
+    font-weight: 700;
+  }
+
+  /* FAQ com <details> que abre com altura animada */
+  .faq-item summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-item .faq-icon {
+    transition: transform 0.35s var(--ease);
+  }
+  .faq-item[open] .faq-icon {
+    transform: rotate(45deg);
+  }
+  .faq-item {
+    interpolate-size: allow-keywords;
+  }
+  .faq-item::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.45s var(--ease),
+      content-visibility 0.45s allow-discrete;
+  }
+  .faq-item[open]::details-content {
+    height: auto;
+  }
+
+  /*
+   * Revelações ao rolar (SiteEffects marca data-revealed). Só escondem com JS ativo.
+   * fade: sobe com leve fade. wipe: a foto abre de baixo para cima, como um corte na madeira.
+   */
+  [data-reveal="fade"] {
+    transition:
+      opacity 0.9s ease,
+      transform 0.9s var(--ease);
+    transition-delay: var(--d, 0ms);
+  }
+  .js [data-reveal="fade"]:not([data-revealed]) {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  /* O recorte fica na foto, não no bloco: um bloco recortado some para o IntersectionObserver. */
+  [data-reveal="wipe"] img {
+    clip-path: inset(0 0 0 0);
+    transition:
+      clip-path 1.25s cubic-bezier(0.7, 0, 0.2, 1),
+      transform 1.7s var(--ease);
+    transition-delay: var(--d, 0ms);
+  }
+  .js [data-reveal="wipe"]:not([data-revealed]) img {
+    clip-path: inset(100% 0 0 0);
+    transform: scale(1.16);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js [data-reveal]:not([data-revealed]),
+    .js [data-reveal]:not([data-revealed]) img,
+    .js [data-reveal]:not([data-revealed]) .pontos i {
+      opacity: 1;
+      transform: none;
+      clip-path: none;
+    }
+  }
+
+  /* Foto de fundo que aproxima uma vez, na carga */
+  .hero-media {
+    animation: hero-zoom 3s var(--ease) both;
+  }
+  @keyframes hero-zoom {
+    from {
+      transform: scale(1.12);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  .zoom-media img {
+    transition: transform 1.2s var(--ease);
+  }
+  .zoom-media:hover img,
+  .zoom-media:focus-within img {
+    transform: scale(1.05);
+  }
+
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+}
+
+/*
+ * Rolagem suave (Lenis). Fora das camadas de propósito: precisa vencer o "h-full" do <html>.
+ */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
