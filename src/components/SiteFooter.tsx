@@ -23,10 +23,10 @@ export function SiteFooter() {
         <nav aria-label="Nossa Empresa">
           <h2>Nossa Empresa</h2>
           <ul className="rodape__nav">
-            <li><a href="/#servicos">Serviços</a></li>
-            <li><a href="/#sobre">Sobre nós</a></li>
-            <li><a href="/#projetos">Produtos</a></li>
-            <li><a href="/#depoimentos">Depoimentos</a></li>
+            <li><Link href="/#servicos">Serviços</Link></li>
+            <li><Link href="/#sobre">Sobre nós</Link></li>
+            <li><Link href="/#projetos">Produtos</Link></li>
+            <li><Link href="/#depoimentos">Depoimentos</Link></li>
             <li><Link href="/blog">Blog</Link></li>
           </ul>
         </nav>
